@@ -8,6 +8,7 @@ import lottery
 import chicken_game
 import saves
 import time
+import triva
 
 init(autoreset=True)
 
@@ -30,8 +31,9 @@ def display_dashboard(credits, general_settings):
     print(f"{Fore.GREEN}5.{Style.RESET_ALL} Play Mass RPS Betting")
     print(f"{Fore.GREEN}6.{Style.RESET_ALL} Play Lottery")
     print(f"{Fore.GREEN}7.{Style.RESET_ALL} Play Chicken Game")
-    print(f"{Fore.BLUE}8.{Style.RESET_ALL} Saves")
-    print(f"{Fore.CYAN}9.{Style.RESET_ALL} Settings")
+    print(f"{Fore.GREEN}8. {Style.RESET_ALL}Play Trivia")
+    print(f"{Fore.BLUE}9.{Style.RESET_ALL} Saves")
+    print(f"{Fore.CYAN}10.{Style.RESET_ALL} Settings")
     print(f"{Fore.RED}0.{Style.RESET_ALL} Quit")
     print()
 
@@ -541,8 +543,12 @@ def main():
             current_save['credits'] = result
             games_played += 1
         elif choice == '8':
-            current_save = display_saves_menu(current_save)
+            result = triva.play_trivia(current_save['credits'], current_save.get('general_settings', saves.DEFAULT_GAME_SETTINGS))
+            current_save['credits'] = result
+            games_played += 1
         elif choice == '9':
+            current_save = display_saves_menu(current_save)
+        elif choice == '10':
             display_settings_menu(current_save)
         elif choice == '0':
             print(f"\n{Fore.YELLOW}Save before exit? (y/n):{Style.RESET_ALL}")

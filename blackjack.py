@@ -65,7 +65,7 @@ def display_hands(dealer_hand, player_hand, reveal_dealer=False):
         dealer_display = f"{Fore.MAGENTA}{dealer_hand[0]} and ?{Style.RESET_ALL}"
     
     print(f"{Fore.CYAN}Dealer's hand:{Style.RESET_ALL} {dealer_display}")
-    print(f"{Fore.GREEN}Your hand:{Style.RESET_ALL} {' '.join(player_hand)}")
+    print(f"{Fore.GREEN}Your hand:{Style.RESET_ALL} {' '.join(player_hand)} | {Fore.GREEN}Score: {Style.RESET_ALL}{calculate_score(player_hand)}")
 
 def play_blackjack(credits, general_settings=None):
     """Play a game of blackjack and return updated credits."""
